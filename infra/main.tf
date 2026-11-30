@@ -19,7 +19,7 @@ resource "docker_volume" "out" {
 
 resource "docker_container" "app" {
 
-  name  = "pa3-app" # name of the container
+  name  = "pa3-app"         # name of the container
   image = "net2008-pa3:1.0" # the name of the image we created with docker
 
   command  = ["/data/access.log", "/out"]
