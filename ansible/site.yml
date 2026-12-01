@@ -1,3 +1,4 @@
+---
 - name: Ensure python is in the report container
   hosts: report
   gather_facts: false # don't want this enabled cause not sure if python is installed
@@ -11,3 +12,30 @@
     - name: Install python3
       ansible.builtin.raw: apt-get update && apt-get install -y python3
       when: py_check.rc != 0 # when the value is zero it means python is present, anything else and install python
+
+
+- name: Setup nginx and publish the report
+  hosts: report
+  gather_facts: false
+  tasks:
+    - name: Install nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+
+    - name: Write to the nginx site file
+      ansible.builtin.template:
+        src: site.conf.j2
+        dest: /etc/nginx/sites-enabled/default
+      notify: Reload nginx
+
+    - name: Check if nginx is running
+      ansible.builtin.service:
+        name: nginx
+        state: started
+
+  handlers:
+    - name: Reload nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded
