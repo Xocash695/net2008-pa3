@@ -45,3 +45,31 @@ resource "docker_container" "app" {
     value = var.student_id_last4
   }
 }
+
+resource "docker_container" "report" {
+  name  = "pa3-report"
+  image = "debian:bookworm-slim"
+
+  command = ["sleep", "infinity"]
+
+  ports {
+    internal = 80
+    external = var.report_port
+  }
+
+  networks_advanced {
+    name = docker_network.net.name
+  }
+
+  volumes {
+    volume_name    = docker_volume.out.name
+    container_path = "/out"
+  }
+
+  labels {
+    label = "owner"
+    value = var.student_id_last4
+  }
+
+  depends_on = [docker_container.app]
+}

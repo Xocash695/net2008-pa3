@@ -1,0 +1,13 @@
+- name: Ensure python is in the report container
+  hosts: report
+  gather_facts: false # don't want this enabled cause not sure if python is installed
+  tasks:
+    - name: Check if python3 is already installed
+      ansible.builtin.raw: test -x /usr/bin/python3
+      register: py_check
+      changed_when: false #telling the machine that we didn't install anything
+      failed_when: false # ansible usually calls non-zero exit a failure but we are expecting this cause python not installed
+
+    - name: Install python3
+      ansible.builtin.raw: apt-get update && apt-get install -y python3
+      when: py_check.rc != 0 # when the value is zero it means python is present, anything else and install python
