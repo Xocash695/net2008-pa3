@@ -71,6 +71,73 @@ Terraform will perform the following actions:
         }
     }
 
+  # docker_container.report will be created
+  + resource "docker_container" "report" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = [
+          + "sleep",
+          + "infinity",
+        ]
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = (known after apply)
+      + exit_code                                   = (known after apply)
+      + hostname                                    = (known after apply)
+      + id                                          = (known after apply)
+      + image                                       = "debian:bookworm-slim"
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory_reservation                          = 0
+      + must_run                                    = true
+      + name                                        = "pa3-report"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "no"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = (known after apply)
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = false
+      + wait_timeout                                = 60
+
+      + healthcheck (known after apply)
+
+      + labels {
+          + label = "owner"
+          + value = "1234"
+        }
+
+      + networks_advanced {
+          + aliases      = []
+          + name         = "pa3-net"
+            # (3 unchanged attributes hidden)
+        }
+
+      + ports {
+          + external = 8800
+          + internal = 80
+          + ip       = "0.0.0.0"
+          + protocol = "tcp"
+        }
+
+      + volumes {
+          + container_path = "/out"
+          + volume_name    = "pa3-out"
+            # (2 unchanged attributes hidden)
+        }
+    }
+
   # docker_network.net will be created
   + resource "docker_network" "net" {
       + driver      = (known after apply)
@@ -92,12 +159,23 @@ Terraform will perform the following actions:
       + name       = "pa3-out"
     }
 
-Plan: 3 to add, 0 to change, 0 to destroy.
-docker_network.net: Creating...
-docker_volume.out: Creating...
-docker_volume.out: Creation complete after 0s [id=pa3-out]
-docker_network.net: Creation complete after 2s [id=867f4f938c635f9d7ff2082cb3103ea9141f05a8c1bf90bcda63f003161fc885]
-docker_container.app: Creating...
-docker_container.app: Creation complete after 0s [id=12cd6856f24392c4978dcc87633981298e03a542403ee76d8e2d70474723a1d1]
+Plan: 4 to add, 0 to change, 0 to destroy.
 
-Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
+Changes to Outputs:
+  + report_url       = "http://localhost:8800"
+  + student_id_last4 = "1234"
+docker_volume.out: Creating...
+docker_network.net: Creating...
+docker_volume.out: Creation complete after 0s [id=pa3-out]
+docker_network.net: Creation complete after 2s [id=6c2ac8a0db701bd46c1c988b1cac896a2437047d5daf621a30b746d68be921e9]
+docker_container.app: Creating...
+docker_container.app: Creation complete after 0s [id=3dc06f5f65bcd7016045dfe641458e5104723e10228a3d8627116fe0780a0aef]
+docker_container.report: Creating...
+docker_container.report: Creation complete after 1s [id=84d2ea16a949ad506aee41b6be8e56b38525b975bce975ce8c1dbb0e139f36eb]
+
+Apply complete! Resources: 4 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+report_url = "http://localhost:8800"
+student_id_last4 = "1234"
