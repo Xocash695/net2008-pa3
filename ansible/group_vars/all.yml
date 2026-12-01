@@ -1,0 +1,5 @@
+---
+web_root: /var/www/html
+summary_path: /out/summary.json
+
+# variables that are going to be used by nginx
