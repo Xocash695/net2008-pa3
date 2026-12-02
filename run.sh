@@ -21,3 +21,14 @@ terraform -chdir=infra apply -auto-approve -no-color | tee evidence/terraform_ap
 
 
 STUDENT_ID="$(terraform -chdir=infra output -raw student_id_last4)" # get the student id
+
+
+REPORT_URL="$(terraform -chdir=infra output -raw report_url)" # get the url that it publishs to
+
+ansible-playbook -i ansible/inventory.ini ansible/site.yml -e student_id_last4="$STUDENT_ID" # report the student id
+
+ANSIBLE_NOCOLOR=1 ansible-playbook -i ansible/inventory.ini ansible/site.yml -e student_id_last4="$STUDENT_ID" | tee evidence/ansible_run2.txt # write to the evidence
+
+python3 tools/check_report.py "$REPORT_URL" | tee evidence/check_report.txt # export the check against the report check
+
+curl -fsS "$REPORT_URL/summary.json" > evidence/summary.json # save the summary

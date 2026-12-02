@@ -1,0 +1,32 @@
+
+PLAY [Ensure python is in the report container] ********************************
+
+TASK [Check if python3 is already installed] ***********************************
+ok: [pa3-report]
+
+TASK [Install python3] *********************************************************
+skipping: [pa3-report]
+
+PLAY [Setup nginx and publish the report] **************************************
+
+TASK [Install nginx] ***********************************************************
+ok: [pa3-report]
+
+TASK [Write to the nginx site file] ********************************************
+ok: [pa3-report]
+
+TASK [Check if nginx is running] ***********************************************
+ok: [pa3-report]
+
+TASK [Get the summary from the shared volume] **********************************
+ok: [pa3-report]
+
+TASK [Get total_requests from the summary] *************************************
+ok: [pa3-report]
+
+TASK [Make the home page] ******************************************************
+ok: [pa3-report]
+
+PLAY RECAP *********************************************************************
+pa3-report                 : ok=7    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
