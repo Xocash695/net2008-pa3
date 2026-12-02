@@ -4,7 +4,7 @@ Turns an access log file written by a web server into a summary and publishes it
 ## Requirements
 Platform: Linux, macOS and Windows WSL 2
 Tools: Ansible with `community.docker` installed, Terraform, Docker, Python 3
-(if Ansible isn't in your PATH it will try to activate `~/netops-venv` )
+(If Ansible isn't in your PATH it will try to activate `~/netops-venv` )
 ## Usage
 Place the access.log in the data directory and run:
 `./run.sh`

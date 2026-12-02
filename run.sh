@@ -11,7 +11,7 @@ fi
 
 
 if command -v ansible-playbook >/dev/null 2>&1; then
-  :   # if ansible is already available instead of using source and activating an env which we may not be sure if they have on their system
+  :   # if ansible is already available on PATH instead of using source and activating an env which we may not be sure if they have on their system
 elif [ -f "$HOME/netops-venv/bin/activate" ]; then # try to activate it via the env
   set +u; source "$HOME/netops-venv/bin/activate"; set -u
 else # otherwise tell the user that they need the env
