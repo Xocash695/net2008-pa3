@@ -10,7 +10,15 @@ if [ "${1:-}" = "destroy" ]; then
 fi
 
 
-source ~/netops-venv/bin/activate # activate the python virtual env with ansible
+if command -v ansible-playbook >/dev/null 2>&1; then
+  :   # if ansible is already available instead of using source and activating an env which we may not be sure if they have on their system
+elif [ -f "$HOME/netops-venv/bin/activate" ]; then # try to activate it via the env
+  set +u; source "$HOME/netops-venv/bin/activate"; set -u
+else # otherwise tell the user that they need the env
+  echo "ERROR: ansible-playbook not found and ~/netops-venv does not exist" >&2
+  exit 1
+fi
+
 # build the docker image
 docker build -t net2008-pa3:1.0 app/
 
