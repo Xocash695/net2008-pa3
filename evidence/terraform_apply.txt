@@ -49,7 +49,7 @@ Terraform will perform the following actions:
 
       + labels {
           + label = "owner"
-          + value = "1234"
+          + value = "7997"
         }
 
       + networks_advanced {
@@ -115,7 +115,7 @@ Terraform will perform the following actions:
 
       + labels {
           + label = "owner"
-          + value = "1234"
+          + value = "7997"
         }
 
       + networks_advanced {
@@ -163,19 +163,19 @@ Plan: 4 to add, 0 to change, 0 to destroy.
 
 Changes to Outputs:
   + report_url       = "http://localhost:8800"
-  + student_id_last4 = "1234"
+  + student_id_last4 = "7997"
 docker_volume.out: Creating...
 docker_network.net: Creating...
 docker_volume.out: Creation complete after 0s [id=pa3-out]
-docker_network.net: Creation complete after 3s [id=a59d552eb1fa56617d76182fdc201ebf9af8a6b7927ded755facadea1dfd88f6]
+docker_network.net: Creation complete after 2s [id=764b0e56592b96b8c5291f7ad6a94a5a53fa5ec6f48d894a811f1aa6563a814e]
 docker_container.app: Creating...
-docker_container.app: Creation complete after 0s [id=8a06c6fa04f669cb21502099e647f49d7678da8d38f893dbf90d36cb61086d23]
+docker_container.app: Creation complete after 1s [id=3e60a82f2e627ba12d85e372d9f0f215c0aa10dac1d9f2d91d3667bb745d56be]
 docker_container.report: Creating...
-docker_container.report: Creation complete after 1s [id=b8c0091fbc6e07405513d8a7f1453d45974e03613db3b693ecb3cb33e8b9b67e]
+docker_container.report: Creation complete after 0s [id=bb08ef69cfeabd8662395c7dc3f3e55cc3426dc860a6aa8672b04fa7380de08b]
 
 Apply complete! Resources: 4 added, 0 changed, 0 destroyed.
 
 Outputs:
 
 report_url = "http://localhost:8800"
-student_id_last4 = "1234"
+student_id_last4 = "7997"
