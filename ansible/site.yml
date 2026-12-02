@@ -33,7 +33,20 @@
       ansible.builtin.service:
         name: nginx
         state: started
+    - name: Get the summary from the shared volume
+      ansible.builtin.slurp:
+        src: "{{ summary_path }}"
+      register: summary_raw
 
+    - name: Get total_requests from the summary
+      ansible.builtin.set_fact:
+        total_requests: "{{ (summary_raw.content | b64decode | from_json).total_requests }}"
+
+    - name: Make the home page
+      ansible.builtin.template:
+        src: index.html.j2
+        dest: "{{ web_root }}/index.html"
+      notify: Reload nginx
   handlers:
     - name: Reload nginx
       ansible.builtin.service:
